@@ -1,0 +1,78 @@
+import random
+from translate import Translator
+count=0
+health=3
+words_by_level = {
+    "easy": ["кот", "собака", "яблоко", "молоко", "солнце"],
+    "medium": ["банан", "школа", "друг", "окно", "жёлтый"],
+    "hard": ["технология", "университет", "информация", "произношение", "воображение"]
+}
+print("Добро пожаловать в игру обучения английскому языку")
+
+
+
+choice = input("Выберите уровень сложности: easy,medium,hard")
+if choice == "easy":
+     while count <= 10 and health > 0:
+        word_easy=(random.choice(words_by_level["easy"]))
+        print(word_easy)
+        r_easy = input("Напишите перевод этого слова на английском")
+        translator = Translator(to_lang='en')
+        translated = translator.translate(word_easy)
+        if r_easy == translated:
+            print("Правильный ответ")
+            count+=1
+        else:
+            print("Ответ не верный")
+            health-=1
+        print(count)
+        if count==9:
+            print("Вы выйграли")
+        if health==0:
+            print("Вы проиграли")
+    
+    
+
+
+elif choice == "medium":
+      while count <= 10 and health > 0:
+        word_medium=(random.choice(words_by_level["medium"]))
+        print(word_medium)
+        r_medium = input("Напишите перевод этого слова на английском")
+        translator = Translator(to_lang='en')
+        translated = translator.translate(word_medium)
+        if r_medium == translated:
+            print("Правильный ответ")
+            count+=1
+        else:
+            print("Ответ не верный")
+            health-=1
+        print(count)
+        if count==9:
+            print("Вы выйграли")
+        if health==0:
+            print("Вы проиграли")
+
+
+elif choice == "hard":
+    while count <= 10 and health > 0:
+        word_hard=(random.choice(words_by_level["hard"]))
+        print(word_hard)
+        r_hard = input("Напишите перевод этого слова на английском")
+        translator = Translator(to_lang='en')
+        translated = translator.translate(word_hard)
+        if r_hard == translated:
+            print("Правильный ответ")
+            count+=1
+        else:
+            print("Ответ не верный")
+            health-=1
+        print(count)
+        if count==9:
+            print("Вы выйграли")
+        if health==0:
+            print("Вы проиграли")
+    
+
+else:
+    print("Уровень сложности выбран не правильно")
